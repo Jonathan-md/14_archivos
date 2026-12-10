@@ -13,7 +13,7 @@ int main(){
     }
 
     string code,nomb,ciclText,notText;
-    int cicl,nota;
+    int cicl,nota,may=-1;
 
     cout<<"REGISTRO DE NOTAS"<<endl;
 
@@ -24,11 +24,30 @@ int main(){
 
         cicl=stoi(ciclText);
         nota=stoi(notText);
+        if(nota>may){
+    		may=nota;
+		}
 
         cout<<code<<"\t"<<nomb<<"\t"<<cicl<<"\t"<<nota<<endl;
     }
 
     archivo.close();
 
+	cout<<"\nNOTA MAS ALTA"<<endl;
+	cout<<"Nota: "<<may<<endl;
+	ifstream archivo2("notas.txt",ios::in);
+
+	while(getline(archivo2,code,';')){
+    	getline(archivo2,nomb,';');
+    	getline(archivo2,ciclText,';');
+    	getline(archivo2,notText);
+    	nota=stoi(notText);
+
+    	if(nota==may){
+        	cout<<code<<" - "<<nomb<<" - "<<nota<<endl;
+    	}
+	}
+
+archivo2.close();
     return 0;
 }
