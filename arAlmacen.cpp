@@ -13,7 +13,8 @@ int main(){
 
 	string code,Nmin,Nact,PrecUn,NameProv;
 	
-	cout<<"Inventario de Almacen"<<endl<<endl;
+	cout<<"INVENTARIO DE ALMACEN"<<endl<<endl;
+	cout<<"Codigo\tMinimo\tActual\tPrecio\tProveedor"<<endl;
 	
 	while(getline(archivo,code,';')){
 		getline(archivo,Nmin,';');
@@ -23,6 +24,8 @@ int main(){
 		
 		cout<<code<<"\t"<<Nmin<<"\t"<<Nact<<"\t"<<PrecUn<<"\t"<<NameProv<<endl;
 	}
+	
+	archivo.close();
 	
 	return 0;
 }
