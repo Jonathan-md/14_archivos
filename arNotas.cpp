@@ -13,10 +13,11 @@ int main(){
     }
 
     string code,nomb,ciclText,notText;
-    int cicl,nota,may=-1,cantcicl[11];
+    int cicl,nota,may=-1,cantcicl[11],sumcicl[11],sumgen=0,ttestd=0;
     
     for(int i=1;i<=10;i++){
     	cantcicl[i]=0;
+    	sumcicl[i]=0;
 	}
 
     cout<<"REGISTRO DE NOTAS"<<endl;
@@ -29,6 +30,10 @@ int main(){
         cicl=stoi(ciclText);
         nota=stoi(notText);
         cantcicl[cicl]++;
+        sumcicl[cicl]=sumcicl[cicl]+nota;
+		sumgen=sumgen+nota;
+		ttestd++;
+		
         if(nota>may){
     		may=nota;
 		}
@@ -55,10 +60,21 @@ int main(){
 
 	archivo2.close();
 	
-	cout<<"\nCANTIDAD DE ESTUDIANTES POR CICLO"<<endl;
+	cout<<"\nCANTIDAD POR CADA CICLO"<<endl;
 
 	for(int i=1;i<=10;i++){
-    	cout<<"Ciclo "<<i<<": "<<cantcicl[i]<<endl;
+		if(cantcicl[i]>0){
+			cout<<"Ciclo "<<i<<endl;
+			cout<<"Cantidad de estudiantes: "<<cantcicl[i]<<endl;
+			cout<<"Promedio"<<(double)sumcicl[i]/cantcicl[i]<<endl;
+		}
+		else{
+		   cout<<"\nCiclo "<<i<<": No existen datos."<<endl;
+		}
 	}
+	
+	cout<<"\nPROMEDIO GENERAL"<<endl;
+	cout<<(double)sumgen/ttestd<<endl;
+	
     return 0;
 }
