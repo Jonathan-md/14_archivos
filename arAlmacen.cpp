@@ -13,13 +13,12 @@ int main(){
 
 	string code,Nmin,Nact,PrecUn,NameProv;
 	
-	cout<<"Inventario de Almacen"
-	cout<<
+	cout<<"Inventario de Almacen"<<endl<<endl;
 	
-	while(getline(archivo,codigo,";")){
-		getline(archivo,Nmin,";");
-		getline(archivo,Nact,";");
-		getline(archivo,PrecUn,";");
+	while(getline(archivo,code,';')){
+		getline(archivo,Nmin,';');
+		getline(archivo,Nact,';');
+		getline(archivo,PrecUn,';');
 		getline(archivo,NameProv);
 		
 		cout<<code<<"\t"<<Nmin<<"\t"<<Nact<<"\t"<<PrecUn<<"\t"<<NameProv<<endl;
