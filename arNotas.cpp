@@ -13,7 +13,11 @@ int main(){
     }
 
     string code,nomb,ciclText,notText;
-    int cicl,nota,may=-1;
+    int cicl,nota,may=-1,cantcicl[11];
+    
+    for(int i=1;i<=10;i++){
+    	cantcicl[i]=0;
+	}
 
     cout<<"REGISTRO DE NOTAS"<<endl;
 
@@ -24,6 +28,7 @@ int main(){
 
         cicl=stoi(ciclText);
         nota=stoi(notText);
+        cantcicl[cicl]++;
         if(nota>may){
     		may=nota;
 		}
@@ -48,6 +53,12 @@ int main(){
     	}
 	}
 
-archivo2.close();
+	archivo2.close();
+	
+	cout<<"\nCANTIDAD DE ESTUDIANTES POR CICLO"<<endl;
+
+	for(int i=1;i<=10;i++){
+    	cout<<"Ciclo "<<i<<": "<<cantcicl[i]<<endl;
+	}
     return 0;
 }
