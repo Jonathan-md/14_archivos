@@ -13,7 +13,7 @@ int main(){
     }
 
     string code,nomb,ciclText,notText;
-    int cicl,nota,may=-1,cantcicl[11],sumcicl[11],sumgen=0,ttestd=0;
+    int cicl,nota,may=-1,cantcicl[11],sumcicl[11],sumgen=0,ttestd=0,aprob=0,dsaprob=0;
     
     for(int i=1;i<=10;i++){
     	cantcicl[i]=0;
@@ -33,6 +33,13 @@ int main(){
         sumcicl[cicl]=sumcicl[cicl]+nota;
 		sumgen=sumgen+nota;
 		ttestd++;
+		
+		if(nota>=11){
+			aprob++;
+		}
+		else{
+			dsaprob++;
+		}
 		
         if(nota>may){
     		may=nota;
@@ -75,6 +82,10 @@ int main(){
 	
 	cout<<"\nPROMEDIO GENERAL"<<endl;
 	cout<<(double)sumgen/ttestd<<endl;
+	
+	cout<<"\nRESULTADOS"<<endl;
+	cout<<"Estudiantes aprobados: "<<aprob<<endl;
+	cout<<"Estudiantes desaprobados: "<<dsaprob<<endl;
 	
     return 0;
 }
